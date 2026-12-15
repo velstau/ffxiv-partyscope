@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Route;
 
 // TOPは目次。各ツールはそれぞれの入口ページを持つ。
 Route::view('/', 'home')->name('home');
+// 使い方（画面つきの説明）
+Route::view('/guide', 'guide')->name('guide');
 
 // 軽減（1ログをタイムライン化して軽減率を見る）
 Route::get('/mitigation', [FFLogsController::class, 'index'])->name('mitigation.form');

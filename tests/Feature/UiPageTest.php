@@ -12,7 +12,7 @@ class UiPageTest extends TestCase
     #[Test]
     public function entry_pages_use_tabler_without_tailwind_and_keep_form_contracts(): void
     {
-        foreach (['/', '/mitigation', '/compare', '/api-key'] as $path) {
+        foreach (['/', '/mitigation', '/compare', '/api-key', '/guide'] as $path) {
             $this->get($path)->assertOk()->assertSee('data-bs-theme="dark"', false)
                 ->assertSee('vendor/tabler/1.7.1/tabler.min.css', false)
                 ->assertDontSee('tailwindcss')->assertSee('ご利用にあたって');
@@ -60,5 +60,16 @@ class UiPageTest extends TestCase
         $this->mock(FFLogsService::class, fn($mock) => $mock->shouldReceive('getZoneTree')->once()->andReturn(UiData::zones()));
         $this->get('/party-search')->assertOk()->assertSee('data-job="Paladin"', false)
             ->assertSee('data-job="Pictomancer"', false)->assertSee('name="jobs[]"', false);
+    }
+
+    #[Test]
+    public function guide_page_is_linked_from_the_top_and_the_tool_nav(): void
+    {
+        $this->get('/')->assertOk()->assertSee(route('guide'), false);
+        $this->get('/compare')->assertSee(route('guide'), false);
+        $this->get('/guide')->assertOk()
+            ->assertSee('Partyscope の使い方')
+            ->assertSee('images/guide/guide-timeline-full.jpg', false)
+            ->assertSee(route('compare.form'), false);
     }
 }

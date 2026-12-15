@@ -1,0 +1,65 @@
+/* 使い方のページ（/guide）。Party Finder と Partyscope で同じ内容のファイルを使う。
+   決まり: 1 列の縦の流れ。本文は 42em まで、画面の画像は台紙に載せて原寸まで。注釈は黄色の枠と番号、説明は画像の外 */
+.gd { max-width: 1080px; margin: 0 auto; padding-bottom: 4rem; }
+.gd p, .gd li, .gd dd { font-size: 1.0625rem; line-height: 1.75; }
+.gd-text { max-width: 42em; }
+.gd-head { padding: 1.5rem 0 0; }
+.gd h1 { font-size: 2rem; font-weight: 700; line-height: 1.35; margin: 0; }
+.gd-lead { font-size: 1.125rem !important; max-width: 42em; margin: 1rem 0 1.5rem; }
+.gd-toc { margin-top: 2rem; padding: 1rem 1.25rem; border: 1px solid var(--tblr-border-color); border-radius: 12px; }
+.gd-toc p { margin: 0 0 .5rem; font-weight: 700; }
+.gd-toc ol { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: .375rem 1.5rem; margin: 0; padding: 0; list-style-position: inside; }
+.gd-sec { margin-top: 4rem; padding-top: 2.5rem; border-top: 1px solid var(--tblr-border-color); scroll-margin-top: 1rem; }
+.gd h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.4; margin: 0 0 1rem; }
+.gd h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.5; margin: 0 0 .5rem; }
+.gd-sub + .gd-sub { margin-top: 3rem; }
+.gd-sub { margin-top: 2rem; }
+
+/* 手順: 番号の丸を縦の線でつなぐ */
+.gd-steps { list-style: none; padding: 0; margin: 2rem 0 0; counter-reset: gd-step; }
+.gd-steps > li { position: relative; padding: 0 0 3rem 3.5rem; counter-increment: gd-step; }
+.gd-steps > li::before { content: counter(gd-step); position: absolute; left: 0; top: 0; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--tblr-primary); color: #fff; font-weight: 700; font-size: 1.125rem; display: grid; place-items: center; }
+.gd-steps > li::after { content: ""; position: absolute; left: calc(1.125rem - 1px); top: 2.75rem; bottom: .75rem; width: 2px; background: var(--tblr-border-color); }
+.gd-steps > li:last-child { padding-bottom: 0; }
+.gd-steps > li:last-child::after { display: none; }
+.gd-steps > li > h3 { line-height: 2.25rem; }
+
+/* 画面の画像: 色の違う台紙に載せ、本物の画面と見分けられるようにする */
+.gd-fig { margin: 1.25rem 0 0; padding: clamp(.75rem, 2vw, 1.25rem); background: #2b3646; border: 1px solid #3d4a5d; border-radius: 14px; }
+.gd-shot { position: relative; display: block; margin: 0 auto; }
+.gd-shot img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .5); outline: 1px solid rgba(255, 255, 255, .12); }
+.gd-shot:focus-visible { outline: 3px solid var(--tblr-primary); outline-offset: 4px; border-radius: 8px; }
+.gd-fig figcaption { margin: .875rem auto 0; font-size: 1rem; line-height: 1.7; color: #c8d0dc; }
+.gd-zoom { white-space: nowrap; }
+
+/* 注釈: 枠と番号。凡例は画像の下に同じ番号で並べる */
+.gd-mark { position: absolute; border: 3px solid #ffd43b; border-radius: 6px; pointer-events: none; box-shadow: 0 0 0 1px rgba(0, 0, 0, .6); }
+.gd-num { display: inline-grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: #ffd43b; color: #111; font-weight: 700; font-size: 1rem; line-height: 1; }
+.gd-mark .gd-num { position: absolute; left: -.95rem; top: -.95rem; box-shadow: 0 0 0 2px #111; }
+.gd-legend { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .625rem; }
+.gd-legend li { display: flex; gap: .75rem; align-items: flex-start; color: #e6ebf2; font-size: 1rem; line-height: 1.7; }
+
+/* 便利な機能・ほかの機能のカード */
+.gd-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.gd-card { padding: 1.25rem 1.5rem; border: 1px solid var(--tblr-border-color); border-radius: 12px; background: var(--tblr-bg-surface); }
+.gd-card h3 { font-size: 1.125rem; }
+.gd-card p { margin: 0; }
+.gd-card .btn { margin-top: 1rem; }
+
+/* うまくいかないとき */
+.gd-qa { margin: 1.5rem 0 0; max-width: 42em; }
+.gd-qa dt { font-size: 1.125rem; font-weight: 700; margin-top: 1.75rem; }
+.gd-qa dt:first-child { margin-top: 0; }
+.gd-qa dd { margin: .375rem 0 0; }
+.gd-qa ul { margin: .25rem 0 0; padding-left: 1.25rem; }
+
+.gd-cta { margin-top: 4rem; padding: 1.5rem; border-radius: 14px; border: 1px solid var(--tblr-border-color); display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+.gd-cta p { margin: 0; font-weight: 700; }
+
+@media (max-width: 575.98px) {
+    .gd h1 { font-size: 1.625rem; }
+    .gd-steps > li { padding-left: 0; }
+    .gd-steps > li::before { position: static; margin-bottom: .5rem; }
+    .gd-steps > li::after { display: none; }
+    .gd-mark .gd-num { width: 1.5rem; height: 1.5rem; left: -.75rem; top: -.75rem; }
+}
